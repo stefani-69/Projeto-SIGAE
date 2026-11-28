@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIGAE - Sistema Inteligente de Gerenciamento de Atendimentos de Emergência">
+  <title>SIGAE | Gerenciamento de Atendimentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="estrutura">
+    <aside class="menu-lateral">
+      <div class="marca">
+        <div class="marca-icone">+</div>
+        <div><strong>SIGAE</strong><span>Gestão de atendimentos</span></div>
+      </div>
+      <nav class="navegacao" aria-label="Navegação principal">
+        <button class="item-menu ativo" data-tela="inicio"><span>▦</span> Visão geral</button>
+        <button class="item-menu" data-tela="pacientes"><span>♙</span> Pacientes</button>
+        <button class="item-menu" data-tela="atendimentos"><span>▣</span> Atendimentos</button>
+        <button class="item-menu" data-tela="medicos"><span>⚕</span> Médicos</button>
+        <button class="item-menu" data-tela="historico"><span>◷</span> Histórico</button>
+      </nav>
+      <div class="aviso-menu"><strong>SIGAE WEB</strong><span>Sistema acadêmico de demonstração</span></div>
+    </aside>
+
+    <main class="conteudo">
+      <header class="cabecalho">
+        <div><p class="sobretitulo">SISTEMA DE GERENCIAMENTO</p><h1 id="titulo-pagina">Visão geral</h1></div>
+        <div class="cabecalho-direita"><span class="status-sistema"><i></i> Sistema ativo</span><span id="data-atual"></span></div>
+      </header>
+
+      <section class="tela ativa" id="tela-inicio">
+        <div class="boas-vindas"><div><h2>Resumo dos atendimentos</h2><p>Acompanhe a situação da unidade em tempo real.</p></div><button class="botao primario" data-ir="pacientes">＋ Cadastrar paciente</button></div>
+        <div class="grade-indicadores">
+          <article class="indicador"><div class="indicador-topo"><span>Pacientes aguardando</span><span class="indicador-icone azul">♙</span></div><strong id="total-espera">0</strong><small>Na fila de espera</small></article>
+          <article class="indicador"><div class="indicador-topo"><span>Em atendimento</span><span class="indicador-icone laranja">▣</span></div><strong id="total-atendimento">0</strong><small>Consultas em andamento</small></article>
+          <article class="indicador"><div class="indicador-topo"><span>Médicos disponíveis</span><span class="indicador-icone verde">⚕</span></div><strong id="total-disponiveis">0</strong><small>Prontos para atendimento</small></article>
+          <article class="indicador"><div class="indicador-topo"><span>Médicos ocupados</span><span class="indicador-icone roxo">◷</span></div><strong id="total-ocupados">0</strong><small>Em consulta</small></article>
+        </div>
+        <article class="painel painel-alertas-espera">
+          <div class="painel-cabecalho"><div><h3>Alertas de espera prolongada</h3><p>Pacientes aguardando há 30 minutos ou mais.</p></div><span class="contador alerta-contador" id="contador-espera-prolongada">0 alertas</span></div>
+          <div id="lista-espera-prolongada" class="lista-alertas"><div class="estado-vazio pequeno">Nenhum paciente com espera prolongada.</div></div>
+        </article>
+        <article class="painel chamada-inicio">
+          <div class="chamada-inicio-conteudo">
+            <div class="painel-cabecalho chamada-inicio-cabecalho"><div><h3>Próximo atendimento</h3><p>O sistema seleciona o paciente pela prioridade clínica e o médico elegível.</p></div><span class="contador" id="status-proxima-chamada">Aguardando análise</span></div>
+            <div id="resumo-proximo" class="proximo-paciente"><div class="estado-vazio pequeno">Nenhum paciente aguardando na fila.</div></div>
+          </div>
+          <button id="botao-chamar-inicio" class="botao primario" type="button" disabled>▸ Chamar próximo paciente</button>
+        </article>
+        <div class="grade-resumo">
+          <article class="painel"><div class="painel-cabecalho"><div><h3>Fila prioritária</h3><p>Pacientes ordenados pela classificação de risco</p></div><button class="link-botao" data-ir="atendimentos">Ver fila completa →</button></div><div id="resumo-fila" class="estado-vazio pequeno">Nenhum paciente aguardando.</div></article>
+          <article class="painel"><div class="painel-cabecalho"><div><h3>Equipe médica</h3><p>Situação atual dos profissionais</p></div><button class="link-botao" data-ir="medicos">Ver médicos →</button></div><div id="resumo-medicos" class="lista-resumo"><div class="estado-vazio pequeno">Nenhum médico cadastrado.</div></div></article>
+        </div>
+        <article class="painel painel-atalhos"><div><h3>Acesso rápido</h3><p>Escolha uma atividade para continuar.</p></div><div class="atalhos"><button data-ir="pacientes">＋ <span><b>Novo paciente</b><small>Registrar entrada e urgência</small></span></button><button data-ir="medicos">＋ <span><b>Novo médico</b><small>Cadastrar profissional</small></span></button><button data-ir="historico">◷ <span><b>Consultar histórico</b><small>Localizar atendimentos anteriores</small></span></button></div></article>
+      </section>
+
+      <section class="tela" id="tela-pacientes">
+        <div class="introducao"><h2>Cadastro de pacientes</h2><p>Registre os dados do paciente e classifique o nível de urgência.</p></div>
+        <div class="painel formulario-painel"><div class="painel-cabecalho"><div><h3>Novo paciente</h3><p>Os campos marcados com * são obrigatórios.</p></div></div>
+          <form id="form-paciente" class="formulario">
+            <label class="campo campo-largo">Nome completo *<input id="nome-paciente" type="text" maxlength="100" placeholder="Digite o nome completo" required></label>
+            <label class="campo">Classificação de risco *<select id="risco-paciente" required><option value="">Selecione a urgência</option><option value="1">1 — Emergência</option><option value="2">2 — Muito urgente</option><option value="3">3 — Urgente</option><option value="4">4 — Pouco urgente</option><option value="5">5 — Não urgente</option></select></label>
+            <div class="campo campo-horario"><span>Horário de chegada</span><div class="horario-automatico">Será registrado automaticamente</div></div>
+            <div class="acoes-formulario"><button class="botao primario" type="submit">Cadastrar paciente</button><button class="botao secundario" type="reset">Limpar campos</button></div>
+          </form>
+        </div>
+        <article class="painel"><div class="painel-cabecalho"><div><h3>Pacientes cadastrados</h3><p>Consulte os registros e a situação de cada paciente.</p></div><div class="busca"><input id="busca-paciente" type="search" placeholder="Buscar por nome ou ID"><span>⌕</span></div></div><div class="tabela-responsiva"><table><thead><tr><th>ID</th><th>Paciente</th><th>Chegada</th><th>Classificação</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="tabela-pacientes"></tbody></table></div></article>
+      </section>
+
+      <section class="tela" id="tela-atendimentos">
+        <div class="introducao"><h2>Fila e atendimentos</h2><p>Chame o próximo paciente prioritário e acompanhe as consultas em andamento.</p></div>
+        <div class="painel chamada-painel"><div><h3>Próxima chamada</h3><p>O sistema considera primeiro a urgência, depois o horário de chegada.</p></div><button id="botao-chamar" class="botao primario">Chamar próximo paciente</button></div>
+        <article class="painel"><div class="painel-cabecalho"><div><h3>Fila de espera</h3><p>Ordem de prioridade atualizada automaticamente.</p></div><span class="contador" id="contador-fila">0 pacientes</span></div><div class="tabela-responsiva"><table><thead><tr><th>Posição</th><th>ID</th><th>Paciente</th><th>Chegada</th><th>Tempo de espera</th><th>Urgência</th><th>Ações</th></tr></thead><tbody id="tabela-fila"></tbody></table></div></article>
+        <article class="painel"><div class="painel-cabecalho"><div><h3>Em atendimento</h3><p>Consultas iniciadas e ainda não concluídas.</p></div><span class="contador" id="contador-consultas">0 consultas</span></div><div class="tabela-responsiva"><table><thead><tr><th>Paciente</th><th>Médico</th><th>Início</th><th>Urgência</th><th>Ações</th></tr></thead><tbody id="tabela-atendimentos"></tbody></table></div></article>
+      </section>
+
+      <section class="tela" id="tela-medicos">
+        <div class="introducao"><h2>Gestão de médicos</h2><p>Cadastre profissionais e acompanhe a disponibilidade da equipe.</p></div>
+        <div class="painel formulario-painel"><div class="painel-cabecalho"><div><h3>Novo médico</h3><p>Informe os dados do profissional.</p></div></div>
+          <form id="form-medico" class="formulario">
+            <label class="campo">Nome completo *<input id="nome-medico" type="text" maxlength="100" placeholder="Nome do médico" required></label>
+            <label class="campo">Registro profissional *<input id="registro-medico" type="text" maxlength="30" placeholder="Ex.: CRM 12345" required></label>
+            <label class="campo">Situação inicial *<select id="status-medico" required><option value="Disponível">Disponível</option><option value="Indisponível">Indisponível</option></select></label>
+            <div class="acoes-formulario"><button class="botao primario" type="submit">Cadastrar médico</button><button class="botao secundario" type="reset">Limpar campos</button></div>
+          </form>
+        </div>
+        <article class="painel"><div class="painel-cabecalho"><div><h3>Equipe médica</h3><p>Lista de médicos cadastrados e seus dados operacionais.</p></div><div class="busca"><input id="busca-medico" type="search" placeholder="Buscar médico ou ID"><span>⌕</span></div></div><div class="tabela-responsiva"><table><thead><tr><th>ID</th><th>Médico</th><th>Registro</th><th>Consultas concluídas</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="tabela-medicos"></tbody></table></div></article>
+      </section>
+
+      <section class="tela" id="tela-historico">
+        <div class="introducao"><h2>Histórico de atendimentos</h2><p>Consulte atendimentos concluídos e cancelados por identificador ou paciente.</p></div>
+        <article class="painel"><div class="painel-cabecalho"><div><h3>Registros anteriores</h3><p>Os dados são mantidos neste navegador.</p></div><div class="busca"><input id="busca-historico" type="search" placeholder="Buscar por ID ou paciente"><span>⌕</span></div></div><div class="tabela-responsiva"><table><thead><tr><th>ID</th><th>Paciente</th><th>Médico</th><th>Chegada</th><th>Início</th><th>Conclusão</th><th>Situação</th></tr></thead><tbody id="tabela-historico"></tbody></table></div></article>
+      </section>
+      <footer class="rodape">SIGAE WEB · Sistema acadêmico de gerenciamento de atendimentos</footer>
+    </main>
+  </div>
+  <div id="mensagens" class="mensagens" aria-live="polite"></div>
+  <dialog id="modal-risco" class="modal"><form method="dialog" id="form-risco"><div class="modal-cabecalho"><div><span class="sobretitulo">ALTERAÇÃO DE CLASSIFICAÇÃO</span><h3>Alterar urgência</h3></div><button class="fechar-modal" value="cancel" aria-label="Fechar">×</button></div><p id="texto-modal-risco"></p><label class="campo">Nova classificação<select id="novo-risco"><option value="1">1 — Emergência</option><option value="2">2 — Muito urgente</option><option value="3">3 — Urgente</option><option value="4">4 — Pouco urgente</option><option value="5">5 — Não urgente</option></select></label><div class="acoes-modal"><button class="botao secundario" value="cancel">Voltar</button><button class="botao primario" id="confirmar-risco" value="confirm">Confirmar alteração</button></div></form></dialog>
+  <dialog id="modal-confirmacao" class="modal"><form method="dialog"><div class="modal-cabecalho"><div><span class="sobretitulo">CONFIRMAÇÃO</span><h3 id="titulo-confirmacao">Tem certeza?</h3></div><button class="fechar-modal" value="cancel" aria-label="Fechar">×</button></div><p id="texto-confirmacao"></p><div class="acoes-modal"><button class="botao secundario" value="cancel">Voltar</button><button class="botao perigo" id="confirmar-acao" value="confirm">Confirmar</button></div></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
